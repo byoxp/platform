@@ -1,0 +1,14 @@
+name = "byox-platform"
+main = "src/index.tsx"
+compatibility_date = "2026-12-01"
+
+[vars]
+CATALOG_INDEX_URL = "https://raw.githubusercontent.com/byoxp/byox/main/courses.yaml"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "byox-platform"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[triggers]
+crons = ["0 3 * * *"]

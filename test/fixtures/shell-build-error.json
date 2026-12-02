@@ -1,0 +1,345 @@
+{
+  "schema_version": 2,
+  "project": "build-your-own-shell",
+  "run": {
+    "environment": "local",
+    "commit": "50fc6642b9a7b589023bd457d708dbed83a3864a",
+    "graded_at": "2026-12-02T07:43:32Z",
+    "grader_version": "2.0"
+  },
+  "build": {
+    "status": "error",
+    "reason": "ビルドの終了コード 2",
+    "duration_seconds": 0.017
+  },
+  "summary": {
+    "status": "build_error",
+    "passed": 0,
+    "total": 34
+  },
+  "stages": [
+    {
+      "id": "1",
+      "title": "Command Execution",
+      "status": "build_error",
+      "passed": 0,
+      "total": 5,
+      "tests": [
+        {
+          "name": "run external command",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "run command by path",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "multiple commands and blank line",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "final line without newline",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "empty input",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "2",
+      "title": "Argument Parsing",
+      "status": "build_error",
+      "passed": 0,
+      "total": 4,
+      "tests": [
+        {
+          "name": "arguments separated by spaces and tabs",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "single and double quotes",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "empty arguments and adjacent fragments",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "recover from unclosed quote",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "3",
+      "title": "Built-in Commands",
+      "status": "build_error",
+      "passed": 0,
+      "total": 6,
+      "tests": [
+        {
+          "name": "cd persists for built-in and external commands",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "failed cd preserves cwd",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "exit with status skips later input",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "bare exit returns zero",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "invalid exit status allows later commands",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "EOF after failed command returns zero",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "4",
+      "title": "Redirection",
+      "status": "build_error",
+      "passed": 0,
+      "total": 10,
+      "tests": [
+        {
+          "name": "input and output redirection",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "truncate existing file",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "append to existing file",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "append creates missing file",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "quoted operators are literal",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "redirect built-in and restore stdout",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "redirect built-in input and restore input",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "apply redirects left to right",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "missing redirect target is a syntax error",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "failed open skips built-in",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        }
+      ],
+      "duration_seconds": 0.0
+    },
+    {
+      "id": "5",
+      "title": "Pipeline",
+      "status": "build_error",
+      "passed": 0,
+      "total": 9,
+      "tests": [
+        {
+          "name": "two stages and EOF",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "three stages drain large input",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "reader exits before producer",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "input redirect overrides pipe",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "output redirect overrides pipe",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "built-ins run in pipeline children",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "pipeline processes are reaped before the next command",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "quoted pipe is literal",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        },
+        {
+          "name": "empty stage prevents all execution",
+          "status": "build_error",
+          "reason": "ビルドの終了コード 2",
+          "expected": null,
+          "actual": null,
+          "duration_seconds": 0
+        }
+      ],
+      "duration_seconds": 0.0
+    }
+  ],
+  "duration_seconds": 0.018
+}

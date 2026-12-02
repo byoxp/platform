@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "project": "build-your-own-http-server",
+  "run": {
+    "environment": "local",
+    "commit": "6d4ac722feff1b17e483072ad3396ad505aba31c",
+    "graded_at": "2026-12-02T07:41:21Z",
+    "grader_version": "2.0"
+  },
+  "build": {
+    "status": "pass",
+    "reason": null,
+    "duration_seconds": 0.051
+  },
+  "summary": {
+    "status": "fail",
+    "passed": 0,
+    "total": 3
+  },
+  "stages": [
+    {
+      "id": "01-tcp-listen",
+      "title": "Stage 1: TCP ソケットの待ち受けと最小レスポンス",
+      "status": "fail",
+      "passed": 0,
+      "total": 3,
+      "tests": [
+        {
+          "name": "basic_get_root",
+          "status": "fail",
+          "reason": "Server exited early with code 1: byohttp: not implemented yet",
+          "expected": null,
+          "actual": "RuntimeError",
+          "duration_seconds": 0.053
+        },
+        {
+          "name": "multiple_sequential_requests",
+          "status": "fail",
+          "reason": "Server exited early with code 1: byohttp: not implemented yet",
+          "expected": null,
+          "actual": "RuntimeError",
+          "duration_seconds": 0.051
+        },
+        {
+          "name": "empty_disconnect_resilience",
+          "status": "fail",
+          "reason": "Server exited early with code 1: byohttp: not implemented yet",
+          "expected": null,
+          "actual": "RuntimeError",
+          "duration_seconds": 0.051
+        }
+      ],
+      "duration_seconds": 0.155
+    }
+  ],
+  "duration_seconds": 0.209
+}

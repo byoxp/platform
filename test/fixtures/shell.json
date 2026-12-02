@@ -1,0 +1,345 @@
+{
+  "schema_version": 2,
+  "project": "build-your-own-shell",
+  "run": {
+    "environment": "local",
+    "commit": "50fc6642b9a7b589023bd457d708dbed83a3864a",
+    "graded_at": "2026-12-02T07:41:20Z",
+    "grader_version": "2.0"
+  },
+  "build": {
+    "status": "pass",
+    "reason": null,
+    "duration_seconds": 0.116
+  },
+  "summary": {
+    "status": "fail",
+    "passed": 1,
+    "total": 34
+  },
+  "stages": [
+    {
+      "id": "1",
+      "title": "Command Execution",
+      "status": "fail",
+      "passed": 1,
+      "total": 5,
+      "tests": [
+        {
+          "name": "run external command",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "run command by path",
+          "status": "fail",
+          "reason": "stdout は b'from path\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'from path\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "multiple commands and blank line",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n/tmp/byosh-test-r06v5dcu\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'Linux\\n/tmp/byosh-test-r06v5dcu\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "final line without newline",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "empty input",
+          "status": "pass",
+          "reason": null,
+          "expected": "exit=0, stdout=b''",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        }
+      ],
+      "duration_seconds": 0.008
+    },
+    {
+      "id": "2",
+      "title": "Argument Parsing",
+      "status": "fail",
+      "passed": 0,
+      "total": 4,
+      "tests": [
+        {
+          "name": "arguments separated by spaces and tabs",
+          "status": "fail",
+          "reason": "stdout は b'<alpha>\\n<beta>\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'<alpha>\\n<beta>\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "single and double quotes",
+          "status": "fail",
+          "reason": "stdout は b'<two  words>\\n<three\\twords>\\n<it\\'s>\\n<a\"b>\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'<two  words>\\n<three\\twords>\\n<it\\'s>\\n<a\"b>\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "empty arguments and adjacent fragments",
+          "status": "fail",
+          "reason": "stdout は b'<>\\n<>\\n<pretwo words!>\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'<>\\n<>\\n<pretwo words!>\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "recover from unclosed quote",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b'' / stderr に診断が必要",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        }
+      ],
+      "duration_seconds": 0.007
+    },
+    {
+      "id": "3",
+      "title": "Built-in Commands",
+      "status": "fail",
+      "passed": 0,
+      "total": 6,
+      "tests": [
+        {
+          "name": "cd persists for built-in and external commands",
+          "status": "fail",
+          "reason": "stdout は b'/tmp/byosh-test-bz94q799\\n/tmp/byosh-test-bz94q799/child\\n/tmp/byosh-test-bz94q799/child\\n/tmp/byosh-test-bz94q799\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'/tmp/byosh-test-bz94q799\\n/tmp/byosh-test-bz94q799/child\\n/tmp/byosh-test-bz94q799/child\\n/tmp/byosh-test-bz94q799\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "failed cd preserves cwd",
+          "status": "fail",
+          "reason": "stdout は b'/tmp/byosh-test-iwb7a9hs\\n' を期待、実際は b'' / stderr に診断が必要",
+          "expected": "exit=0, stdout=b'/tmp/byosh-test-iwb7a9hs\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "exit with status skips later input",
+          "status": "fail",
+          "reason": "終了コードは 23 を期待、実際は 0",
+          "expected": "exit=23, stdout=b''",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "bare exit returns zero",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.001
+        },
+        {
+          "name": "invalid exit status allows later commands",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b'' / stderr に診断が必要",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.001
+        },
+        {
+          "name": "EOF after failed command returns zero",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.001
+        }
+      ],
+      "duration_seconds": 0.009
+    },
+    {
+      "id": "4",
+      "title": "Redirection",
+      "status": "fail",
+      "passed": 0,
+      "total": 10,
+      "tests": [
+        {
+          "name": "input and output redirection",
+          "status": "fail",
+          "reason": "通常ファイル output file が見つからない",
+          "expected": "exit=0, stdout=b'', file input file=b'first\\nsecond\\n', file output file=b'first\\nsecond\\n'",
+          "actual": "exit=0, stdout=b'', file input file=b'first\\nsecond\\n', file output file=missing",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "truncate existing file",
+          "status": "fail",
+          "reason": "log は b'new\\n' を期待、実際は b'old data\\n'",
+          "expected": "exit=0, stdout=b'', file log=b'new\\n'",
+          "actual": "exit=0, stdout=b'', file log=b'old data\\n'",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "append to existing file",
+          "status": "fail",
+          "reason": "log は b'old\\nnext\\n' を期待、実際は b'old\\n'",
+          "expected": "exit=0, stdout=b'', file log=b'old\\nnext\\n'",
+          "actual": "exit=0, stdout=b'', file log=b'old\\n'",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "append creates missing file",
+          "status": "fail",
+          "reason": "通常ファイル log が見つからない",
+          "expected": "exit=0, stdout=b'', file log=b'first\\n'",
+          "actual": "exit=0, stdout=b'', file log=missing",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "quoted operators are literal",
+          "status": "fail",
+          "reason": "stdout は b'< > >>\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'< > >>\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "redirect built-in and restore stdout",
+          "status": "fail",
+          "reason": "stdout は b'/tmp/byosh-test-rej62b8d\\n' を期待、実際は b'' / 通常ファイル where が見つからない",
+          "expected": "exit=0, stdout=b'/tmp/byosh-test-rej62b8d\\n', file where=b'/tmp/byosh-test-rej62b8d\\n'",
+          "actual": "exit=0, stdout=b'', file where=missing",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "redirect built-in input and restore input",
+          "status": "fail",
+          "reason": "stdout は b'/tmp/byosh-test-otlg1sky/child\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'/tmp/byosh-test-otlg1sky/child\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "apply redirects left to right",
+          "status": "fail",
+          "reason": "first は b'' を期待、実際は b'old\\n' / 通常ファイル second が見つからない",
+          "expected": "exit=0, stdout=b'', file first=b'', file second=b'final\\n'",
+          "actual": "exit=0, stdout=b'', file first=b'old\\n', file second=missing",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "missing redirect target is a syntax error",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b'' / stderr に診断が必要",
+          "expected": "exit=0, stdout=b'Linux\\n', file untouched=absent",
+          "actual": "exit=0, stdout=b'', file untouched=absent",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "failed open skips built-in",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b'' / stderr に診断が必要",
+          "expected": "exit=0, stdout=b'Linux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.001
+        }
+      ],
+      "duration_seconds": 0.017
+    },
+    {
+      "id": "5",
+      "title": "Pipeline",
+      "status": "fail",
+      "passed": 0,
+      "total": 9,
+      "tests": [
+        {
+          "name": "two stages and EOF",
+          "status": "fail",
+          "reason": "stdout は b'a\\nb\\nLinux\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'a\\nb\\nLinux\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "three stages drain large input",
+          "status": "fail",
+          "reason": "stdout は b'250000\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'250000\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "reader exits before producer",
+          "status": "fail",
+          "reason": "stdout は b'word\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'word\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "input redirect overrides pipe",
+          "status": "fail",
+          "reason": "stdout は b'file\\n' を期待、実際は b'' / 通常ファイル out が見つからない",
+          "expected": "exit=0, stdout=b'file\\n', file out=b'file\\n'",
+          "actual": "exit=0, stdout=b'', file out=missing",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "output redirect overrides pipe",
+          "status": "fail",
+          "reason": "通常ファイル out が見つからない",
+          "expected": "exit=0, stdout=b'', file out=b'file\\n'",
+          "actual": "exit=0, stdout=b'', file out=missing",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "built-ins run in pipeline children",
+          "status": "fail",
+          "reason": "stdout は b'/tmp/byosh-test-ae5o6e5d\\n/tmp/byosh-test-ae5o6e5d\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'/tmp/byosh-test-ae5o6e5d\\n/tmp/byosh-test-ae5o6e5d\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "pipeline processes are reaped before the next command",
+          "status": "fail",
+          "reason": "stdout は b'reaped\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'reaped\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "quoted pipe is literal",
+          "status": "fail",
+          "reason": "stdout は b'a|b\\n' を期待、実際は b''",
+          "expected": "exit=0, stdout=b'a|b\\n'",
+          "actual": "exit=0, stdout=b''",
+          "duration_seconds": 0.002
+        },
+        {
+          "name": "empty stage prevents all execution",
+          "status": "fail",
+          "reason": "stdout は b'Linux\\n' を期待、実際は b'' / stderr に診断が必要",
+          "expected": "exit=0, stdout=b'Linux\\n', file untouched=absent",
+          "actual": "exit=0, stdout=b'', file untouched=absent",
+          "duration_seconds": 0.002
+        }
+      ],
+      "duration_seconds": 0.015
+    }
+  ],
+  "duration_seconds": 0.19
+}
